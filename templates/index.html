@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Accounting System</title>
+</head>
+<body>
+    <h1>Account Balance: {{ account.balance }}</h1>
+
+    <h2>Products</h2>
+    <ul>
+    {% for product in products %}
+        <li>{{ product.name }} - Quantity: {{ product.quantity }} - Price: {{ product.price }}</li>
+    {% endfor %}
+    </ul>
+
+    <h2>Buy Product</h2>
+    <form action="/buy" method="POST">
+        <input type="number" name="product_id" placeholder="Product ID" required>
+        <input type="number" name="quantity" placeholder="Quantity" required>
+        <button type="submit">Buy</button>
+    </form>
+
+    <h2>Sell Product</h2>
+    <form action="/sell" method="POST">
+        <input type="number" name="product_id" placeholder="Product ID" required>
+        <input type="number" name="quantity" placeholder="Quantity" required>
+        <button type="submit">Sell</button>
+    </form>
+
+    <h2>Transaction History</h2>
+    <ul>
+    {% for txn in transactions %}
+        <li>{{ txn.timestamp }} | {{ txn.type }} | Product ID: {{ txn.product_id }} | Amount: {{ txn.amount }} | Total: {{ txn.total_price }}</li>
+    {% endfor %}
+    </ul>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul>
+        {% for category, message in messages %}
+          <li>{{ message }}</li>
+        {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+</body>
+</html>
