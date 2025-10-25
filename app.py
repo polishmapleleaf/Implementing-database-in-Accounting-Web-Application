@@ -7,7 +7,7 @@ app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///accounting.db"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 app.config["SECRET_KEY"] = "supersecretkey"
 
-db.init_app(app)  # Use init_app instead of db = SQLAlchemy(app)
+db.init_app(app)
 
 
 @app.route("/")
